@@ -49,7 +49,7 @@ export const RESUME_DATA: ResumeData = {
     {
       company: "Salesforce",
       link: "https://www.salesforce.com/",
-      badges: ["Distributed Systems", "Network Infrastructure", "Agent Infrastructure"],
+      badges: ["Distributed Systems", "Agent Infrastructure"],
       title: "Senior Software Engineer",
       start: "Aug 2023",
       end: null,
