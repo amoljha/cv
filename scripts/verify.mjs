@@ -19,7 +19,15 @@ const markdown = read("index.md.body");
 const text = read("index.txt.body");
 assert.ok(markdown.startsWith(`# ${name}\n`));
 assert.ok(text.startsWith(`${name}\n`));
-assert.equal(read("llms.txt.body"), markdown);
+const llms = read("llms.txt.body");
+assert.ok(llms.startsWith(markdown));
+for (const route of ["index.md", "index.txt"]) {
+  assert.ok(llms.includes(`${url}/${route}`));
+}
+for (const [route, type] of [["index.md", "markdown"], ["index.txt", "plain"], ["llms.txt", "plain"]]) {
+  const { headers } = JSON.parse(read(`${route}.meta`));
+  assert.equal(headers["content-type"], `text/${type}; charset=utf-8`);
+}
 for (const content of [text, markdown]) {
   for (const item of [url, jobTitle, ...profile.mainEntity.knowsAbout]) {
     assert.ok(content.includes(item), `Missing résumé detail: ${item}`);

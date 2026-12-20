@@ -20,6 +20,23 @@ const nextConfig = {
   // Compress output
   compress: true,
 
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/',
+          has: [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }],
+          destination: '/index.md'
+        },
+        {
+          source: '/',
+          has: [{ type: 'header', key: 'user-agent', value: '(?:curl|HTTPie|xh)/.*' }],
+          destination: '/index.txt'
+        }
+      ]
+    };
+  },
+
   // Headers for security and performance
   async headers() {
     return [
