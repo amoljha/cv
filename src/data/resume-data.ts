@@ -5,9 +5,9 @@ export const RESUME_DATA: ResumeData = {
   initials: "AJ",
   location: "San Francisco Bay Area, CA",
   locationLink: "https://www.google.com/maps/place/San%20Francisco",
-  about: "Software Engineer building distributed systems and agent infrastructure.",
+  about: "Software Engineer building distributed systems and infrastructure.",
   summary:
-    "Hi, I'm Amol. I'm a software engineer with 6+ years of experience designing and building high-performance, large-scale distributed systems and agent infrastructure. I'm interested in systems engineering, open-source software and startups.",
+    "Hi, I'm Amol. I've spent over six years building distributed systems and infrastructure across storage, networking and compute. These days, I work on AI agent infrastructure at Salesforce. I'm interested in systems engineering, open-source software and startups.",
   avatarUrl: "https://avatars.githubusercontent.com/u/18339093?v=4",
   personalWebsiteUrl: "https://amoljha.com",
   blogUrl: "https://amoljha.com",
@@ -70,7 +70,7 @@ export const RESUME_DATA: ResumeData = {
       start: "May 2021",
       end: "Aug 2023",
       description:
-        "Worked on Salesforce’s distributed storage and CMS platform, building large-scale content delivery and storage systems for high-throughput customer workloads.",
+        "Worked on Salesforce’s distributed storage and files platform, building large-scale content delivery and storage systems for high-throughput customer workloads.",
       highlights: [
         "Built an erasure-coded object storage pipeline for large files, distributing fragments across nodes and reconstructing data on demand for efficient and fault-tolerant storage",
         "Built a blob delivery system handling ~3M requests/min",
