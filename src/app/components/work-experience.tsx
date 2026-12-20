@@ -2,13 +2,12 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import type { RESUME_DATA } from "@/data/resume-data";
-import { cn } from "@/lib/utils";
+import { groupWorkByCompany } from "@/lib/work-history";
 
 type WorkExperience = (typeof RESUME_DATA)["work"][number];
 type WorkBadges = readonly string[];
 
 interface BadgeListProps {
-  className?: string;
   badges: WorkBadges;
 }
 
@@ -16,14 +15,11 @@ interface BadgeListProps {
  * Renders a list of badges for work experience
  * Handles both mobile and desktop layouts through className prop
  */
-function BadgeList({ className, badges }: BadgeListProps) {
+function BadgeList({ badges }: BadgeListProps) {
   if (badges.length === 0) return null;
 
   return (
-    <ul
-      className={cn("inline-flex list-none gap-x-1 p-0", className)}
-      aria-label="Technologies used"
-    >
+    <ul className="flex list-none flex-wrap gap-1 p-0" aria-label="Focus areas">
       {badges.map((badge) => (
         <li key={badge}>
           <Badge
@@ -83,31 +79,19 @@ interface WorkExperienceItemProps {
   work: WorkExperience;
 }
 
-/**
- * Individual work experience card component
- * Handles responsive layout for badges (mobile/desktop)
- */
 function WorkExperienceItem({ work }: WorkExperienceItemProps) {
-  const { company, link, badges, title, start, end, description, highlights } =
-    work;
+  const { badges, title, start, end, description, highlights } = work;
 
   return (
-    <Card className="border-none py-1 print:py-0">
-      <CardHeader className="print:space-y-1">
-        <div className="flex items-center justify-between gap-x-2 text-base">
-          <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none print:text-sm">
-            <CompanyLink company={company} link={link} />
-            <BadgeList
-              className="hidden gap-x-1 sm:inline-flex"
-              badges={badges}
-            />
-          </h3>
+    <div>
+      <CardHeader className="break-after-avoid print:space-y-1">
+        <div className="flex flex-col gap-x-2 sm:flex-row sm:items-baseline sm:justify-between print:flex-row print:justify-between">
+          <h4 className="font-mono text-sm font-semibold print:text-[12px]">
+            {title}
+          </h4>
           <WorkPeriod start={start} end={end} />
         </div>
-
-        <h4 className="font-mono text-sm font-semibold leading-none print:text-[12px]">
-          {title}
-        </h4>
+        <BadgeList badges={badges} />
       </CardHeader>
 
       <CardContent>
@@ -121,14 +105,8 @@ function WorkExperienceItem({ work }: WorkExperienceItemProps) {
             </ul>
           )}
         </div>
-        <div className="mt-2">
-          <BadgeList
-            className="-mx-2 flex-wrap gap-1 sm:hidden"
-            badges={badges}
-          />
-        </div>
       </CardContent>
-    </Card>
+    </div>
   );
 }
 
@@ -146,14 +124,22 @@ export function WorkExperience({ work }: WorkExperienceProps) {
       <h2 className="text-xl font-bold" id="work-experience">
         Work Experience
       </h2>
-      <div
-        className="space-y-4 print:space-y-0"
-        role="feed"
-        aria-labelledby="work-experience"
-      >
-        {work.map((item) => (
-          <article key={`${item.company}-${item.start}`}>
-            <WorkExperienceItem work={item} />
+      <div className="space-y-4 print:space-y-2">
+        {groupWorkByCompany(work).map(({ company, link, roles }) => (
+          <article key={`${company}-${roles[0].start}`}>
+            <Card className="border-none py-1 print:py-0">
+              <h3 className="mb-2 break-after-avoid text-base font-semibold leading-none print:mb-1 print:text-sm">
+                <CompanyLink company={company} link={link} />
+              </h3>
+              <div className="space-y-4 print:space-y-2">
+                {roles.map((role) => (
+                  <WorkExperienceItem
+                    key={`${role.title}-${role.start}`}
+                    work={role}
+                  />
+                ))}
+              </div>
+            </Card>
           </article>
         ))}
       </div>

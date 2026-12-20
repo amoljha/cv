@@ -54,7 +54,7 @@ export const RESUME_DATA: ResumeData = {
       start: "Aug 2023",
       end: null,
       description:
-        "Building Salesforce’s service mesh and agent infrastructure on Istio and Envoy, managing traffic routing and reliability for large-scale internal services.",
+        "Building the service mesh and agent infrastructure on Istio and Envoy, managing traffic routing and reliability for large-scale internal services.",
       highlights: [
         "7.5M active connections, 23.5k TCP connections/sec, 270 Gbps (~21.6 Million packets/sec)",
         "Built the central Kubernetes control plane for managing ingress configuration. Designed a declarative, CRD-based API for self-service provisioning, used across hundreds of engineering teams",
@@ -70,7 +70,7 @@ export const RESUME_DATA: ResumeData = {
       start: "May 2021",
       end: "Aug 2023",
       description:
-        "Worked on Salesforce’s distributed storage and files platform, building large-scale content delivery and storage systems for high-throughput customer workloads.",
+        "Worked on the distributed storage and files platform, building large-scale content delivery and storage systems for high-throughput customer workloads.",
       highlights: [
         "Built an erasure-coded object storage pipeline for large files, distributing fragments across nodes and reconstructing data on demand for efficient and fault-tolerant storage",
         "Built a blob delivery system handling ~3M requests/min",
@@ -86,7 +86,7 @@ export const RESUME_DATA: ResumeData = {
       start: "Jan 2020",
       end: "May 2021",
       description:
-        "Worked within Salesforce’s distributed CMS and storage platform, contributing to content delivery features and platform reliability improvements.",
+        "Worked on the distributed CMS and storage platform, contributing to content delivery features and platform reliability improvements.",
       highlights: [
         "Implemented CDN-backed media delivery for high-scale content distribution",
         "Shipped CMS platform features enabling content publication workflows across multiple endpoints",

@@ -1,4 +1,5 @@
 import { RESUME_DATA as cv } from "@/data/resume-data";
+import { groupWorkByCompany } from "@/lib/work-history";
 
 export function renderResume(format: "markdown" | "text") {
   const markdown = format === "markdown";
@@ -15,14 +16,17 @@ export function renderResume(format: "markdown" | "text") {
     cv.summary,
     heading(2, "Experience"),
   ];
-  for (const job of cv.work) {
-    blocks.push(
-      heading(3, `${job.title} at ${job.company}`),
-      [`${job.start} – ${job.end ?? "Present"}`, ...job.badges].join(" · "),
-      job.description
-    );
-    if (job.highlights?.length) {
-      blocks.push(job.highlights.map((item) => `- ${item}`).join("\n"));
+  for (const { company, link: url, roles } of groupWorkByCompany(cv.work)) {
+    blocks.push(heading(3, markdown ? link(company, url) : company));
+    for (const job of roles) {
+      blocks.push(
+        heading(4, job.title),
+        [`${job.start} – ${job.end ?? "Present"}`, ...job.badges].join(" · "),
+        job.description
+      );
+      if (job.highlights?.length) {
+        blocks.push(job.highlights.map((item) => `- ${item}`).join("\n"));
+      }
     }
   }
   blocks.push(heading(2, "Education"));
