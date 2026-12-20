@@ -17,10 +17,11 @@ export const metadata: Metadata = {
     title: RESUME_DATA.name,
     description: RESUME_DATA.about,
     type: "profile",
+    url: RESUME_DATA.personalWebsiteUrl,
     locale: "en_US",
     images: [
       {
-        url: "https://cv.jarocki.me/opengraph-image",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: `${RESUME_DATA.name}'s profile picture`,
@@ -29,9 +30,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    creator: RESUME_DATA.contact.social
+      .find((link) => link.icon === "x")
+      ?.url.replace("https://x.com/", "@"),
     title: RESUME_DATA.name,
     description: RESUME_DATA.about,
-    images: ["https://cv.jarocki.me/opengraph-image"],
+    images: ["/opengraph-image"],
   },
 };
 
@@ -73,7 +77,7 @@ export default function ResumePage() {
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Safe for JSON-LD structured data
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
       <main

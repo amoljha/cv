@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "verify": "node scripts/verify.mjs",
     "dev": "next dev",
     "start": "next start",
     "lint": "biome lint ./src",

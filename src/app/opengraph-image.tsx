@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 import { RESUME_DATA } from "../data/resume-data";
 
-export const runtime = "edge";
-
 export const alt = "Minimalist Resume";
 export const size = {
   width: 1200,
@@ -12,6 +10,18 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function Image() {
+  // A temporary GitHub outage should not prevent a production build.
+  const avatar = await fetch(RESUME_DATA.avatarUrl, {
+    signal: AbortSignal.timeout(5000),
+  })
+    .then(async (response) => {
+      const type = response.headers.get("content-type");
+      if (!response.ok || !type?.startsWith("image/")) return null;
+      const bytes = Buffer.from(await response.arrayBuffer());
+      return `data:${type};base64,${bytes.toString("base64")}`;
+    })
+    .catch(() => null);
+
   return new ImageResponse(
     <div
       style={{
@@ -33,17 +43,20 @@ export default async function Image() {
           textAlign: "center",
         }}
       >
-        {/* biome-ignore lint/performance/noImgElement: ImageResponse context requires img element */}
-        <img
-          src={RESUME_DATA.avatarUrl}
-          alt={RESUME_DATA.name}
-          style={{
-            width: "150px",
-            height: "150px",
-            borderRadius: "10%",
-            marginBottom: "2rem",
-          }}
-        />
+        {avatar ? (
+          // biome-ignore lint/performance/noImgElement: ImageResponse requires an img element
+          <img
+            src={avatar}
+            alt={RESUME_DATA.name}
+            width={150}
+            height={150}
+            style={{ borderRadius: "10%", marginBottom: "2rem" }}
+          />
+        ) : (
+          <div style={{ fontSize: 72, marginBottom: "2rem" }}>
+            {RESUME_DATA.initials}
+          </div>
+        )}
         <div
           style={{
             fontSize: "3rem",

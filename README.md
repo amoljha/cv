@@ -24,6 +24,7 @@ pnpm dev
 ```bash
 pnpm dev          # start development server
 pnpm build        # build for production
+pnpm verify       # check prerendered metadata and résumé exports after building
 pnpm start        # start production server
 pnpm lint         # run biome linting checks
 pnpm lint:fix     # run biome linting with auto-fix
