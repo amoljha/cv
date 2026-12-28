@@ -85,7 +85,7 @@ function ContactButtons({
 }: ContactButtonsProps) {
   return (
     <ul
-      className="flex list-none gap-x-1 pt-1 font-mono text-sm text-foreground/80 print:hidden"
+      className="flex list-none flex-wrap gap-1 pt-1 font-mono text-sm text-foreground/80 print:hidden"
       aria-label="Contact links"
     >
       {personalWebsiteUrl && (
@@ -192,12 +192,21 @@ function PrintContact({ contact, personalWebsiteUrl }: PrintContactProps) {
 /**
  * Header component displaying personal information and contact details
  */
-export function Header() {
+export function Header({
+  name = RESUME_DATA.name,
+  portrait = {
+    src: RESUME_DATA.avatarUrl,
+    alt: `${name}'s profile picture`,
+  },
+}: {
+  name?: string;
+  portrait?: { src: string; alt: string } | null;
+}) {
   return (
     <header className="flex items-center justify-between">
       <div className="flex-1 space-y-1.5">
         <h1 className="text-3xl font-bold tracking-tight" id="resume-name">
-          {RESUME_DATA.name}
+          {name}
         </h1>
         <p className="max-w-md text-pretty font-mono text-sm text-foreground/80 print:text-[12px]">
           {RESUME_DATA.about}
@@ -220,12 +229,14 @@ export function Header() {
         />
       </div>
 
-      <Avatar
-        className="size-28 ring-1 ring-muted"
-        src={RESUME_DATA.avatarUrl}
-        alt={`${RESUME_DATA.name}'s profile picture`}
-        fallback={RESUME_DATA.initials}
-      />
+      {portrait && (
+        <Avatar
+          className="size-28 ring-1 ring-muted"
+          src={portrait.src}
+          alt={portrait.alt}
+          fallback={RESUME_DATA.initials}
+        />
+      )}
     </header>
   );
 }

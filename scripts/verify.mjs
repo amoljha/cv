@@ -2,16 +2,24 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 const read = (file) => readFileSync(`.next/server/app/${file}`, "utf8");
-const html = read("work.html");
+const home = read("index.html");
+const work = read("work.html");
 const profile = JSON.parse(
-  html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1] ?? "null",
+  work.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1] ?? "null",
 );
 assert.equal(profile?.["@type"], "ProfilePage");
 const { name, url, jobTitle } = profile.mainEntity;
 assert.equal(profile.url, `${url}/work`);
-assert.ok(html.includes(`rel="canonical" href="${profile.url}"`));
-assert.ok(html.includes(`property="og:image" content="${url}/opengraph-image`));
-assert.ok(read("sitemap.xml.body").includes(`<loc>${profile.url}</loc>`));
+assert.ok(!home.includes('type="application/ld+json"'));
+const sitemap = read("sitemap.xml.body");
+for (const [html, canonical, title] of [[home, url, name], [work, profile.url, `Work | ${name}`]]) {
+  assert.ok(html.includes(`<title>${title}</title>`));
+  assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
+  assert.ok(html.includes(`property="og:url" content="${canonical}"`));
+  assert.ok(html.includes(`property="og:image" content="${url}/opengraph-image`));
+  assert.ok(html.includes(`name="twitter:image" content="${url}/opengraph-image`));
+  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+}
 assert.ok(!existsSync("public/robots.txt"), "Static robots.txt shadows the generated route");
 assert.ok(read("robots.txt.body").includes(`Sitemap: ${url}/sitemap.xml`));
 

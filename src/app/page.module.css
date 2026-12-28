@@ -1,0 +1,23 @@
+.bio {
+  @apply mt-8 space-y-3 text-pretty font-mono text-sm text-foreground/80 print:text-[12px];
+}
+
+.bio :is(h2, h3, h4, h5, h6) {
+  @apply text-xl font-bold text-foreground;
+}
+
+.bio :is(h2, h3, h4, h5, h6):not(:first-child) {
+  @apply pt-5;
+}
+
+.bio a {
+  @apply text-foreground underline decoration-muted-foreground/60 underline-offset-4 outline-offset-4 hover:decoration-foreground;
+}
+
+.bio ul {
+  @apply list-disc pl-5;
+}
+
+.bio ol {
+  @apply list-decimal pl-5;
+}

@@ -10,7 +10,7 @@ export const RESUME_DATA: ResumeData = {
     "Hi, I'm Amol. I've spent over six years building distributed systems and infrastructure across storage, networking and compute. These days, I work on AI agent infrastructure at Salesforce. I'm interested in systems engineering, open-source software and startups.",
   avatarUrl: "https://avatars.githubusercontent.com/u/18339093?v=4",
   personalWebsiteUrl: "https://amoljha.com",
-  blogUrl: "https://amoljha.com",
+  blogUrl: "https://tabsvsspaceships.com/",
   contact: {
     email: "mail@amoljha.com",
     tel: "+1-(765)-772-6884",
@@ -59,7 +59,7 @@ export const RESUME_DATA: ResumeData = {
         "7.5M active connections, 23.5k TCP connections/sec, 270 Gbps (~21.6 Million packets/sec)",
         "Built the central Kubernetes control plane for managing ingress configuration. Designed a declarative, CRD-based API for self-service provisioning, used across hundreds of engineering teams",
         "Designed and built the networking layer for agent sandboxes. Reduced gateway heap usage by 65% and median first-request latency for new sandboxes by up to 70%",
-        "Led development of a multicluster reconciliation framework for Kubernetes with distributed reconciliation loops, per-cluster fault isolation and automatic recovery from partial failures"
+        "Led development of a multicluster reconciliation framework for Kubernetes with distributed reconciliation loops, per-cluster fault isolation and automatic recovery from partial failures",
       ],
     },
     {
@@ -111,7 +111,8 @@ export const RESUME_DATA: ResumeData = {
     {
       title: "Ramulus",
       techStack: ["Go", "Databases", "Storage Systems", "In Design"],
-      description: "A small, distributed key-value store that aims to be an embeddable coordination database for control planes.",
+      description:
+        "A small, distributed key-value store that aims to be an embeddable coordination database for control planes.",
       link: {
         label: "Ramulus",
         href: "https://github.com/amoljha/ramulus",

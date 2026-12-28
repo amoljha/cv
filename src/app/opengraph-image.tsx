@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { RESUME_DATA } from "../data/resume-data";
 
-export const alt = "Minimalist Resume";
+export const alt = `${RESUME_DATA.name} — ${RESUME_DATA.about}`;
 export const size = {
   width: 1200,
   height: 630,

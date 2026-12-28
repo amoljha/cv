@@ -41,7 +41,7 @@ export function ThemeToggle() {
       type="button"
       variant="outline"
       size="icon"
-      className="absolute right-4 top-4 size-9 print:hidden md:right-8 md:top-8"
+      className="size-9 print:hidden"
       onClick={toggleTheme}
       aria-label="Toggle color theme"
       title="Toggle color theme"

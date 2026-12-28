@@ -7,13 +7,14 @@ import "@fontsource/iosevka/700.css";
 import "./globals.css";
 import type React from "react";
 import { ErrorBoundary } from "@/components/error-boundary";
+import { SiteNav } from "@/components/site-nav";
 import { RESUME_DATA } from "@/data/resume-data";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(RESUME_DATA.personalWebsiteUrl),
   title: {
-    default: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
+    default: RESUME_DATA.name,
     template: `%s | ${RESUME_DATA.name}`,
   },
   description: RESUME_DATA.about,
@@ -37,8 +38,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: RESUME_DATA.personalWebsiteUrl,
-    siteName: `${RESUME_DATA.name}'s CV`,
-    title: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
+    siteName: RESUME_DATA.name,
+    title: RESUME_DATA.name,
     description: RESUME_DATA.about,
   },
   robots: {
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
+    title: RESUME_DATA.name,
     description: RESUME_DATA.about,
   },
   alternates: {
@@ -100,7 +101,10 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <ErrorBoundary>{children}</ErrorBoundary>
+        <ErrorBoundary>
+          <SiteNav blogUrl={RESUME_DATA.blogUrl} />
+          {children}
+        </ErrorBoundary>
         <Analytics />
       </body>
     </html>
