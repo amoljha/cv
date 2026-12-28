@@ -1,30 +1,36 @@
 import type { Metadata } from "next";
 import { CommandMenu } from "@/components/command-menu";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { RESUME_DATA } from "@/data/resume-data";
 import { generateResumeStructuredData } from "@/lib/structured-data";
-import { Education } from "./components/education";
-import { Header } from "./components/header";
-import { Projects } from "./components/projects";
-import { Skills } from "./components/skills";
-import { Summary } from "./components/summary";
-import { WorkExperience } from "./components/work-experience";
+import { Education } from "../components/education";
+import { Header } from "../components/header";
+import { Projects } from "../components/projects";
+import { Skills } from "../components/skills";
+import { Summary } from "../components/summary";
+import { WorkExperience } from "../components/work-experience";
+
+const title = `Work | ${RESUME_DATA.name}`;
+const workUrl = new URL("/work", RESUME_DATA.personalWebsiteUrl).href;
 
 export const metadata: Metadata = {
-  title: RESUME_DATA.name,
+  title: "Work",
   description: RESUME_DATA.about,
+  alternates: {
+    canonical: workUrl,
+    types: { "text/markdown": "/index.md", "text/plain": "/index.txt" },
+  },
   openGraph: {
-    title: RESUME_DATA.name,
+    title,
     description: RESUME_DATA.about,
     type: "profile",
-    url: RESUME_DATA.personalWebsiteUrl,
+    url: workUrl,
     locale: "en_US",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${RESUME_DATA.name}'s profile picture`,
+        alt: `${RESUME_DATA.name} — ${RESUME_DATA.about}`,
       },
     ],
   },
@@ -33,7 +39,7 @@ export const metadata: Metadata = {
     creator: RESUME_DATA.contact.social
       .find((link) => link.icon === "x")
       ?.url.replace("https://x.com/", "@"),
-    title: RESUME_DATA.name,
+    title,
     description: RESUME_DATA.about,
     images: ["/opengraph-image"],
   },
@@ -69,7 +75,7 @@ function getCommandMenuLinks() {
 }
 
 export default function ResumePage() {
-  const structuredData = generateResumeStructuredData();
+  const structuredData = { ...generateResumeStructuredData(), url: workUrl };
 
   return (
     <>
@@ -81,48 +87,34 @@ export default function ResumePage() {
         }}
       />
       <main
-        className="container relative mx-auto scroll-my-12 overflow-auto px-4 pb-4 pt-16 print:p-11 md:p-16"
+        className="container relative mx-auto scroll-my-12 overflow-auto px-4 pb-4 pt-8 print:p-11 md:px-16 md:pb-16 md:pt-10"
         id="main-content"
       >
-        <ThemeToggle />
-
-        <div className="sr-only">
-          <h1>{RESUME_DATA.name}</h1>
-        </div>
-
         <section
-          className="mx-auto w-full max-w-2xl space-y-8 bg-background print:space-y-4 print:bg-white print:text-black"
+          className="mx-auto w-full max-w-2xl bg-background print:space-y-4 print:bg-white print:text-black"
           aria-label="Resume Content"
         >
-          <div className="animate-fade-in" style={{ animationDelay: "0ms" }}>
+          <div className="hidden print:block print:space-y-4">
             <Header />
+            <Summary summary={RESUME_DATA.summary} />
           </div>
 
           <div className="space-y-8 print:space-y-4">
+            <div className="animate-fade-in">
+              <WorkExperience work={RESUME_DATA.work} />
+            </div>
             <div className="animate-fade-in" style={{ animationDelay: "75ms" }}>
-              <Summary summary={RESUME_DATA.summary} />
+              <Education education={RESUME_DATA.education} />
             </div>
             <div
               className="animate-fade-in"
               style={{ animationDelay: "150ms" }}
             >
-              <WorkExperience work={RESUME_DATA.work} />
-            </div>
-            <div
-              className="animate-fade-in"
-              style={{ animationDelay: "225ms" }}
-            >
-              <Education education={RESUME_DATA.education} />
-            </div>
-            <div
-              className="animate-fade-in"
-              style={{ animationDelay: "300ms" }}
-            >
               <Skills skills={RESUME_DATA.skills} />
             </div>
             <div
               className="animate-fade-in"
-              style={{ animationDelay: "375ms" }}
+              style={{ animationDelay: "225ms" }}
             >
               <Projects projects={RESUME_DATA.projects} />
             </div>

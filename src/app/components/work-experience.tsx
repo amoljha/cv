@@ -121,9 +121,10 @@ interface WorkExperienceProps {
 export function WorkExperience({ work }: WorkExperienceProps) {
   return (
     <Section>
-      <h2 className="text-xl font-bold" id="work-experience">
-        Work Experience
-      </h2>
+      <h1 className="text-xl font-bold print:hidden" id="work-experience">
+        Work
+      </h1>
+      <h2 className="hidden text-xl font-bold print:block">Work Experience</h2>
       <div className="space-y-4 print:space-y-2">
         {groupWorkByCompany(work).map(({ company, link, roles }) => (
           <article key={`${company}-${roles[0].start}`}>
