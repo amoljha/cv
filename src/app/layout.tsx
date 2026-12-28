@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
 
 import "@fontsource/iosevka/400.css";
@@ -105,7 +104,6 @@ export default function RootLayout({
           <SiteNav blogUrl={RESUME_DATA.blogUrl} />
           {children}
         </ErrorBoundary>
-        <Analytics />
       </body>
     </html>
   );

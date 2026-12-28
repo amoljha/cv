@@ -12,7 +12,12 @@ export function renderResume(format: "markdown" | "text") {
     heading(1, cv.name),
     cv.about,
     [cv.location, cv.contact.email, cv.personalWebsiteUrl].join(" · "),
-    cv.contact.social.map(({ name, url }) => link(name, url)).join(" · "),
+    [
+      ...(cv.blogUrl ? [{ name: "Blog", url: cv.blogUrl }] : []),
+      ...cv.contact.social,
+    ]
+      .map(({ name, url }) => link(name, url))
+      .join(" · "),
     cv.summary,
     heading(2, "Experience"),
   ];
