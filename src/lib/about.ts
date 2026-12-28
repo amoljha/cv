@@ -3,10 +3,12 @@ import { join } from "node:path";
 import { marked, Renderer } from "marked";
 
 export async function readAbout() {
-  const source = await readFile(
-    join(process.cwd(), "src/content/about.md"),
-    "utf8"
-  );
+  // Read edits on refresh during development. Production uses the bundled text.
+  const source =
+    process.env.NODE_ENV === "development"
+      ? await readFile(join(process.cwd(), "src/content/about.md"), "utf8")
+      : process.env.ABOUT_MARKDOWN;
+  if (!source) throw new Error("Missing homepage Markdown.");
   const tokens = marked.lexer(source);
   const heading = tokens.shift();
   if (heading?.type !== "heading" || heading.depth !== 1) {

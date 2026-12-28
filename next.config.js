@@ -1,6 +1,14 @@
+const { readFileSync } = require('node:fs')
+const { join } = require('node:path')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+
+  // Inline the public bio at build time. Workers cannot read the source tree.
+  env: {
+    ABOUT_MARKDOWN: readFileSync(join(__dirname, 'src/content/about.md'), 'utf8'),
+  },
 
   // Enable React strict mode for better development experience
   reactStrictMode: true,
