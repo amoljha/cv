@@ -20,4 +20,4 @@ At Salesforce, I build infrastructure for AI agents. I'm working on the service 
 
 ## What I'm writing
 
-[Tabs vs Spaceships](https://tabsvsspaceships.com/) is where I write about distributed systems, infrastructure, the things I'm building and everything in between.
+[Tabs vs Spaceships](https://tabsversusspaceships.com/) is where I write about distributed systems, infrastructure, the things I'm building and everything in between.

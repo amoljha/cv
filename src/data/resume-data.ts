@@ -10,7 +10,7 @@ export const RESUME_DATA: ResumeData = {
     "Hi, I'm Amol. I've spent over six years building distributed systems and infrastructure across storage, networking and compute. These days, I work on AI agent infrastructure at Salesforce. I'm interested in systems engineering, open-source software and startups.",
   avatarUrl: "https://avatars.githubusercontent.com/u/18339093?v=4",
   personalWebsiteUrl: "https://amoljha.com",
-  blogUrl: "https://tabsvsspaceships.com/",
+  blogUrl: "https://tabsversusspaceships.com/",
   contact: {
     email: "mail@amoljha.com",
     tel: "+1-(765)-772-6884",
